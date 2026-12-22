@@ -134,6 +134,9 @@ def top_languages():
                 continue
             if repo.get("owner", {}).get("login", "").lower() != GITHUB_USER.lower():
                 continue
+            # Exclude the profile README automation itself from language rankings.
+            if repo["name"].lower() == GITHUB_USER.lower():
+                continue
             name = quote(repo["name"], safe="")
             langs = json_get(f"{GITHUB_API}/repos/{GITHUB_USER}/{name}/languages", github=True)
             if not isinstance(langs, dict):
