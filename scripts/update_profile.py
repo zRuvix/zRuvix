@@ -69,29 +69,30 @@ def make_discord_card(user, status, avatar=None, decoration=None):
                       or user.get("username"), 23) or "Bhaskar"
     handle = short_name(user.get("username"), 25) or "wbhaskar"
     status_name, color = {
-        "online": ("Online", "#3ba55d"),
-        "idle": ("Idle", "#e8ad50"),
-        "dnd": ("Do not disturb", "#ed6868"),
-        "offline": ("Offline", "#899092"),
-    }.get(status, ("Presence unavailable", "#899092"))
+        "online": ("Online", "#23a55a"),
+        "idle": ("Idle", "#f0b232"),
+        "dnd": ("Do not disturb", "#f23f42"),
+        "offline": ("Offline", "#80848e"),
+    }.get(status, ("Presence unavailable", "#80848e"))
+    # Compact Discord-dark card with a squircle avatar and equipped decoration.
+    avatar_outline = "M37 25 H79 Q95 25 95 41 V79 Q95 95 79 95 H37 Q21 95 21 79 V41 Q21 25 37 25 Z"
     pieces = [
-        svg_open(380, 130, f"{name} (@{handle}) — {status_name}"),
-        '<defs><clipPath id="avatar"><circle cx="63" cy="68" r="30"/></clipPath></defs>',
-        '<rect x="1" y="1" width="378" height="128" rx="13" fill="#201b19" stroke="#584236"/>',
-        '<text x="119" y="28" font-size="12" font-weight="600" fill="#e1b887">DISCORD</text>',
-        '<circle cx="63" cy="68" r="32" fill="#473329" stroke="#bd8856"/>',
+        svg_open(380, 120, f"{name} (@{handle}) — {status_name}"),
+        f'<defs><clipPath id="avatar"><path d="{avatar_outline}"/></clipPath></defs>',
+        '<rect x="0.5" y="0.5" width="379" height="119" rx="14" fill="#2b2d31" stroke="#42454c"/>',
+        f'<path d="{avatar_outline}" fill="#1e1f22"/>',
     ]
     if avatar:
-        pieces.append(image_tag(avatar, "image/png", 33, 38, 60, "avatar"))
+        pieces.append(image_tag(avatar, "image/png", 21, 23, 74, "avatar"))
     else:
-        pieces.append('<text x="63" y="76" text-anchor="middle" font-size="24" fill="#f6d7af">B</text>')
+        pieces.append('<text x="58" y="69" text-anchor="middle" font-size="26" fill="#dbdee1">B</text>')
     if decoration:
-        pieces.append(image_tag(decoration, "image/png", 23, 28, 80))
+        pieces.append(image_tag(decoration, "image/png", 11, 13, 94))
     pieces.extend([
-        f'<text x="119" y="56" font-size="19" font-weight="600" fill="#fff0df">{escape(name)}</text>',
-        f'<text x="119" y="76" font-size="13" fill="#cab5a6">@{escape(handle)}</text>',
-        f'<circle cx="125" cy="100" r="5" fill="{color}"/>',
-        f'<text x="137" y="104" font-size="12" fill="#e0d5ca">{escape(status_name)}</text>',
+        f'<text x="119" y="38" font-size="20" font-weight="700" fill="#f2f3f5">{escape(name)}</text>',
+        f'<text x="119" y="59" font-size="13" fill="#b5bac1">@{escape(handle)}</text>',
+        f'<circle cx="125" cy="86" r="5" fill="{color}"/>',
+        f'<text x="137" y="90" font-size="13" fill="#dbdee1">{escape(status_name)}</text>',
         '</svg>',
     ])
     # Inherit a cross-platform font without relying on remote fonts.
