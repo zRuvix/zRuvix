@@ -1,0 +1,20 @@
+zRuvix GitHub profile README
+
+1. Extract the archive into the root of your zRuvix/zRuvix repository.
+   Include the hidden .github folder, assets folder, scripts folder,
+   README.md and banner.webp. SETUP.txt is optional.
+2. Commit and push the files to the default branch (main).
+3. Open the repository's Actions tab, select "Refresh profile cards",
+   then choose Run workflow.
+4. When the workflow succeeds, the two SVGs will show your current
+   DeCord account avatar, equipped decoration, presence, and three
+   most-used languages from your owned, non-fork public repositories.
+
+The action is scheduled twice an hour; GitHub may delay scheduled jobs.
+It uses the built-in GITHUB_TOKEN and requires no external secret.
+If writes are blocked, verify the Actions workflow has read/write
+permissions and that your default branch permits the bot's commits.
+The avatar decoration displays as a static image; see the first successful
+workflow run for real graphics. Language rankings are based on code bytes,
+not proficiency, and do not include private repositories or forks.
+Icons from Devicon. The original banner is unchanged.
